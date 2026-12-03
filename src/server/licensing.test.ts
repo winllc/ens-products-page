@@ -338,7 +338,7 @@ describe('syncd license files', () => {
         });
         expect(claims.installation_id).toBeUndefined();
         // An evaluation has every pack; Core is never named.
-        expect(claims.packs.sort()).toEqual(['cloud-saas', 'enterprise-database', 'extensibility', 'high-availability', 'password-sync']);
+        expect(claims.packs.sort()).toEqual(['cloud-saas', 'enterprise-database', 'extensibility', 'governance', 'high-availability', 'password-sync']);
 
         const inspected = licenses.inspectFile(file);
         expect(inspected).toMatchObject({ format: 'syncd', fipsReady: true, state: 'valid' });
@@ -371,5 +371,7 @@ describe('syncd license files', () => {
         const { claims } = open(licenses.downloadLicense(customer, perpetual).content);
         expect(claims.expires_at).toBe(SYNCD_PERPETUAL_EXPIRY);
         expect(claims.packs).toContain('cloud-saas');
+        // Governance ships (syncd 0.7.0 and later): an enterprise license carries its pack.
+        expect(claims.packs).toContain('governance');
     });
 });
