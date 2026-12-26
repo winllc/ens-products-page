@@ -162,6 +162,14 @@ describe('issuing', () => {
         expect(productFeatures.certalert.find((f) => f.id === 'multi-directory')).toMatchObject({ enterprise: true, roadmap: true });
     });
 
+    it('sells exactly the packs syncd knows, by its ids', () => {
+        // engine/crates/licensing/src/packs.rs in the syncd repository, without Core. syncd
+        // ignores a pack id it does not know, so a wrong one here would sell nothing.
+        const packs = productFeatures.syncd.filter((f) => f.enterprise).map((f) => f.id);
+        expect(packs.sort()).toEqual(['cloud-saas', 'enterprise-database', 'extensibility', 'governance', 'high-availability', 'password-sync']);
+        expect(productFeatures.syncd.some((f) => f.roadmap)).toBe(false);
+    });
+
     it('issues the Directory Services Portal\'s multiple directories only as an enterprise feature', () => {
         const small = buildPayload({ product: 'directory-portal', edition: 'subscription', licensee, quantity: 1_000 }, { id: 'x', revision: 1, now });
         const flagged = buildPayload({ product: 'directory-portal', edition: 'subscription', licensee, quantity: 1_000, enterprise: true }, { id: 'x', revision: 1, now });
