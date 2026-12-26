@@ -107,17 +107,21 @@ export const productFeatures: Record<ProductId, readonly Feature[]> = {
     // pack id the license file names (src/lib/licensing/syncd.ts). Which
     // connector or setting is in which pack is decided by syncd's release
     // (engine/crates/licensing/src/packs.rs), so keep these in step with it.
+    // Last checked against syncd 0.12.0, whose packs are those of 0.7.0: what
+    // 0.10.1 to 0.12.0 add is in Core, or in the pack of the connector it uses,
+    // except the governance half of the assistant and relationships in the
+    // console, which are in Governance.
     syncd: [
         { id: 'directory-connectors', name: 'Directory connectors', description: 'Active Directory, OpenLDAP, 389 Directory Server and Ping as sources and targets, read in full or streamed live.' },
-        { id: 'database-connectors', name: 'Database and file sources', description: 'PostgreSQL, MySQL and MariaDB, and CSV and flat files as sources.' },
-        { id: 'merged-views', name: 'Merged views and rules', description: 'Correlation, precedence merge and computed attributes written as rules, with rule packages and data-quality checks.' },
-        { id: 'console', name: 'Web console', description: 'Design, publish, run, monitor and audit sync configurations from the browser, with SAML and X.509 sign-in and scoped roles.' },
-        { id: 'enterprise-database', name: 'Enterprise Database pack', description: 'SQL Server and MongoDB sources, and Oracle, Db2 and other databases through the Debezium sidecar or the JDBC bridge.', enterprise: true },
+        { id: 'database-connectors', name: 'Database and file sources', description: 'PostgreSQL, MySQL and MariaDB, and CSV and flat files as sources, and DSML files that carry identities across an air gap, signed if you want.' },
+        { id: 'merged-views', name: 'Merged views and rules', description: 'Correlation, precedence merge and computed attributes written as rules, with rule packages, data-quality checks, an identity ledger and syncd\'s own registry of permanent identifiers.' },
+        { id: 'console', name: 'Web console', description: 'Design, publish, run, monitor and audit sync configurations from the browser, with SAML and X.509 sign-in, scoped roles, read-only assessments and, from syncd 0.12.0, an optional assistant that is off until you connect a model provider.' },
+        { id: 'enterprise-database', name: 'Enterprise Database pack', description: 'SQL Server and MongoDB sources, Oracle, Db2 and other databases through the Debezium sidecar or the JDBC bridge, and SQL database tables as targets, PostgreSQL and MySQL included.', enterprise: true },
         { id: 'cloud-saas', name: 'Cloud and SaaS pack', description: 'Microsoft Entra ID, SCIM 2.0, REST and OData, Workday, SAP SuccessFactors and UKG Pro.', enterprise: true },
         { id: 'password-sync', name: 'Password Sync pack', description: 'Password capture agents, self-service changes, initial passwords and password delivery to targets.', enterprise: true },
         { id: 'high-availability', name: 'High Availability pack', description: 'Active/passive engine pairs with automatic failover.', enterprise: true },
-        { id: 'extensibility', name: 'Extensibility pack', description: 'Custom functions in WebAssembly, in rule packages.', enterprise: true },
-        { id: 'governance', name: 'Governance pack', description: 'Identity governance in the console: the entitlement catalog, access requests with approval workflows, access reviews, roles, separation-of-duties policies, joiner, mover and leaver rules with emergency termination, and fulfilment for systems the engine does not reach. The engine enforces the memberships, values and scopes it grants.', enterprise: true },
+        { id: 'extensibility', name: 'Extensibility pack', description: 'Custom functions in WebAssembly, in rule packages, and connectors of your own written with the connector SDK.', enterprise: true },
+        { id: 'governance', name: 'Governance pack', description: 'Identity governance in the console: the entitlement catalog, access requests with approval workflows, access reviews, roles, separation-of-duties policies, joiner, mover and leaver rules with emergency termination, people\'s relationships with their own dates, and fulfilment for systems the engine does not reach. The engine enforces the memberships, values and scopes it grants.', enterprise: true },
     ],
 };
 

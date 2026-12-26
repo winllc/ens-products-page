@@ -90,7 +90,11 @@ issuer, and the portal writes that for every syncd license
   perpetual license gets `9999-12-31T00:00:00Z`), `installation_id` (kept in
   lower case: syncd compares it exactly) and `evaluation`;
 - `packs` is the license's enterprise syncd features: their ids are syncd's pack
-  ids, and the standard features are syncd's Core, which no license names;
+  ids, and the standard features are syncd's Core, which no license names. The
+  six pack ids are `enterprise-database`, `cloud-saas`, `password-sync`,
+  `high-availability`, `extensibility` and `governance` (from syncd 0.7.0; an
+  older release ignores it). syncd 0.12.0 has the same packs, file format and
+  signing key as 0.7.0, so licenses already issued need no change for it;
 - `ens`, the payload above, and `summary`, the readable lines, which syncd
   ignores. `ens` lets the account pages match a file to its license.
 
